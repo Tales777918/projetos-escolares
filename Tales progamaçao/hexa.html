@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brasil Hexacampeão 2026</title>
+    <style>
+        :root {
+            --verde: #009c3b;
+            --amarelo: #ffdf00;
+            --azul: #002776;
+            --branco: #ffffff;
+            --cinza-claro: #f4f6f9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--cinza-claro);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--verde) 60%, var(--azul));
+            color: var(--branco);
+            text-align: center;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 8px solid var(--amarelo);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+        }
+
+        header p {
+            font-size: 1.5rem;
+            color: var(--amarelo);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .intro h2 {
+            font-size: 2.2rem;
+            color: var(--azul);
+            margin-bottom: 1rem;
+        }
+
+        .intro p {
+            font-size: 1.2rem;
+            color: #555;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Estrutura da Linha do Tempo */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--verde);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+
+        .campanha {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+
+        /* Estrelas da Linha do Tempo */
+        .campanha::after {
+            content: '★';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            right: -17px;
+            background-color: var(--amarelo);
+            border: 4px solid var(--verde);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+            text-align: center;
+            font-size: 12px;
+            line-height: 18px;
+            color: var(--azul);
+            font-weight: bold;
+        }
+
+        .esquerda {
+            left: 0;
+        }
+
+        .direita {
+            left: 50%;
+        }
+
+        .direita::after {
+            left: -12px;
+        }
+
+        /* Conteúdo dos Cards */
+        .conteudo {
+            padding: 20px 30px;
+            background-color: var(--branco);
+            position: relative;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--verde);
+        }
+
+        /* DESTAQUE 2026 */
+        .campanha.destaque .conteudo {
+            border: 3px solid var(--amarelo);
+            border-top: 6px solid var(--amarelo);
+            background: linear-gradient(to bottom, #fffdf0, #ffffff);
+            box-shadow: 0 10px 30px rgba(255, 223, 0, 0.3);
+            animation: pulsar 2s infinite ease-in-out;
+        }
+
+        .campanha.destaque::after {
+            background-color: var(--azul);
+            border-color: var(--amarelo);
+            color: var(--amarelo);
+            font-size: 14px;
+            transform: scale(1.3);
+        }
+
+        @keyframes pulsar {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .ano {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--azul);
+            margin-bottom: 0.5rem;
+        }
+
+        .campanha.destaque .ano {
+            color: var(--verde);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .badge-exa {
+            background-color: var(--amarelo);
+            color: var(--azul);
+            font-size: 0.8rem;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .local {
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .detalhes {
+            font-size: 0.95rem;
+            color: #777;
+        }
+
+        footer {
+            background-color: var(--azul);
+            color: var(--branco);
+            text-align: center;
+            padding: 2.5rem;
+            margin-top: 5rem;
+            font-size: 1.1rem;
+            border-top: 6px solid var(--amarelo);
+        }
+
+        footer span {
+            color: var(--amarelo);
+            font-weight: bold;
+        }
+
+        /* Responsividade para Celulares */
+        @media screen and (max-width: 600px) {
+            .timeline::after {
+                left: 31px;
+            }
+
+            .campanha {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .campanha::after {
+                left: 15px;
+            }
+
+            .direita {
+                left: 0;
+            }
+            
+            .campanha.destaque .conteudo {
+                animation: none; /* Desativa animação no mobile para melhor performance */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Brasil Hexacampeão</h1>
+        <p>A Trajetória da Única Seleção Seis Vezes Campeã do Mundo</p>
+    </header>
+
+    <div class="container">
+        <div class="intro">
+            <h2>Linha do Tempo Histórica</h2>
+            <p>Relembre a história de glórias da Amarelinha, desde o primeiro título na Suécia até a consagração histórica que parou o planeta em 2026.</p>
+        </div>
+
+        <div class="timeline">
+            <div class="campanha esquerda">
+                <div class="conteudo">
+                    <div class="ano">1958</div>
+                    <div class="local">Sede: Suécia</div>
+                    <p class="detalhes">O nascimento do Rei Pelé para o mundo. O Brasil encanta o planeta e conquista sua primeira estrela vencendo os donos da casa por 5x2.</p>
+                </div>
+            </div>
+
+            <div class="campanha direita">
+                <div class="conteudo">
+                    <div class="ano">1962</div>
+                    <div class="local">Sede: Chile</div>
+                    <p class="detalhes">Com Pelé lesionado, Garrincha assume o protagonismo de forma genial e lidera a Seleção rumo ao bicampeonato consecutivo.</p>
+                </div>
+            </div>
+
+            <div class="campanha esquerda">
+                <div class="conteudo">
+                    <div class="ano">1970</div>
+                    <div class="local">Sede: México</div>
+                    <p class="detalhes">Considerada por muitos a maior seleção de todos os tempos. O Tri veio com um futebol arte inesquecível e a posse definitiva da Taça Jules Rimet.</p>
+                </div>
+            </div>
+
+            <div class="campanha direita">
+                <div class="conteudo">
+                    <div class="ano">1994</div>
+                    <div class="local">Sede: Estados Unidos</div>
+                    <p class="detalhes">Após um jejum de 24 anos, Romário e Bebeto brilham. O Tetra é conquistado na raça e nos pênaltis contra a Itália.</p>
+                </div>
+            </div>
+
+            <div class="campanha esquerda">
+                <div class="conteudo">
+                    <div class="ano">2002</div>
+                    <div class="local">Sede: Coreia do Sul e Japão</div>
+                    <p class="detalhes">A redenção de Ronaldo Fenômeno. Com 100% de aproveitamento, os "Três R" (Ronaldo, Rivaldo e Ronaldinho) trazem o Pentacampeonato.</p>
+                </div>
+            </div>
+
+            
+            <div class="campanha direita destaque">
+                <div class="conteudo">
+                    <div class="ano">2026 <span class="badge-exa">O EXA!</span></div>
+                    <div class="local">Sede: EUA, Canadá e México</div>
+                    <p class="detalhes" style="color: #111; font-weight: 500;">O momento mais aguardado da história recente! O Brasil domina o novo formato do mundial, joga o autêntico futebol brasileiro e alcança o topo absoluto do futebol mundial: O HEXACAMPEONATO!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>O Brasil é <span>HEXACAMPEÃO</span> mundial! ★★★★★★</p>
+    </footer>
+
+</body>
+</html>
